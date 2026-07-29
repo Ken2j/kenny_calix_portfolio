@@ -10,7 +10,24 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="intro-active">
+    <div class="site-intro" id="siteIntro" aria-hidden="true">
+      <div class="site-intro-mark">
+        <img src="assets/kpc-logo.svg" alt="" />
+      </div>
+    </div>
+    <noscript>
+      <style>
+        body.intro-active {
+          overflow: auto;
+        }
+
+        .site-intro {
+          display: none;
+        }
+      </style>
+    </noscript>
+
     <header class="site-header" aria-label="Primary navigation">
       <a class="brand logo-brand" href="#top" aria-label="Kenny Perez Calix home">
         <img src="assets/kpc-logo.svg" alt="" />
@@ -111,6 +128,33 @@
         </div>
 
         <div class="gallery-grid" id="photoGallery" aria-live="polite"></div>
+      </section>
+
+      <section class="section brand-section" id="brands" aria-label="Places where Kenny Perez Calix photography has appeared">
+        <div class="section-heading compact">
+          <div>
+            <div class="section-kicker">Trusted Work</div>
+            <h2>Where My Photography Has Appeared</h2>
+          </div>
+          <p class="section-note">
+            Selected platforms, brands, and creative spaces where my royalty-free photography has been used.
+          </p>
+        </div>
+
+        <div class="brand-strip" aria-label="Brand logos">
+          <div class="brand-logo-tile brand-signature" style="--float-delay: 0ms">
+            <img src="assets/brand-logo-b5e85f00.png" alt="Brandon Galia" />
+          </div>
+          <div class="brand-logo-tile brand-emblem" style="--float-delay: 180ms">
+            <img src="assets/brand-logo-amayak-auto.png" alt="Amayak Auto" />
+          </div>
+          <div class="brand-logo-tile brand-wide" style="--float-delay: 360ms">
+            <img src="assets/brand-logo-chakwal-rentals.png" alt="Chakwal Rentals" />
+          </div>
+          <div class="brand-logo-tile brand-wide" style="--float-delay: 540ms">
+            <img src="assets/brand-logo-medium.png" alt="Medium" />
+          </div>
+        </div>
       </section>
 
       <section class="section experience-section" id="experience">

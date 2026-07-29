@@ -50,8 +50,113 @@ body::before {
   mix-blend-mode: soft-light;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.24) 0, rgba(255, 255, 255, 0.24) 0.55px, transparent 0.75px),
+    radial-gradient(circle at 68% 72%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0.16) 0.5px, transparent 0.7px),
+    radial-gradient(circle at 42% 58%, rgba(0, 0, 0, 0.28) 0, rgba(0, 0, 0, 0.28) 0.6px, transparent 0.85px);
+  background-size: 3px 3px, 5px 5px, 7px 7px;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  transform: translate3d(0, 0, 0);
+  animation: filmGrain 1.2s steps(4, end) infinite;
+}
+
 body.is-locked {
   overflow: hidden;
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(208, 168, 93, 0.09), transparent 30%, rgba(82, 155, 149, 0.06) 72%, transparent),
+    linear-gradient(180deg, #050505, #090a0b 46%, #030304);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 650ms ease,
+    visibility 650ms ease;
+}
+
+.site-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texture);
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
+}
+
+.site-intro::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34rem, 58vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(208, 168, 93, 0.54), transparent);
+  transform: translate(-50%, -50%) scaleX(0.2);
+  transform-origin: center;
+  opacity: 0;
+  animation: introLine 2.75s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.site-intro-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(6rem, 13vw, 9.25rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(244, 239, 230, 0.2);
+  border-radius: 8px;
+  background: rgba(244, 239, 230, 0.06);
+  box-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.48),
+    0 0 52px rgba(208, 168, 93, 0.12);
+  animation: introLogo 2.75s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.site-intro-mark::before {
+  content: "";
+  position: absolute;
+  inset: -0.78rem;
+  border: 1px solid rgba(208, 168, 93, 0.38);
+  border-radius: 10px;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: introFrame 2.75s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.site-intro-mark img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.46));
+}
+
+.site-intro.is-dismissing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.site-intro.is-hidden {
+  display: none;
 }
 
 img {
@@ -479,19 +584,40 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
   align-items: start;
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.gallery-grid.is-transitioning {
+  pointer-events: none;
+  opacity: 0.24;
+  filter: blur(7px);
+  transform: translateY(0.45rem);
 }
 
 .work-card {
   position: relative;
   min-height: 0;
   overflow: hidden;
+  isolation: isolate;
   border-radius: 8px;
   border: 1px solid rgba(244, 239, 230, 0.08);
   background: var(--graphite);
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
 }
 
+.gallery-grid.is-revealing .work-card {
+  animation: galleryCardReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 28ms);
+}
+
 .work-card button {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -502,6 +628,29 @@ h3 {
   background: transparent;
   text-align: left;
   overflow: hidden;
+}
+
+.work-card::after,
+.brand-logo-tile::after {
+  content: "";
+  position: absolute;
+  inset: -45% -70%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.04) 43%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.05) 57%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-58%);
+  transition:
+    opacity 180ms ease,
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .work-card img {
@@ -522,6 +671,114 @@ h3 {
 .work-card:focus-within img {
   transform: scale(1.018);
   filter: saturate(1.05) contrast(1.02);
+}
+
+.work-card:hover::after,
+.work-card:focus-within::after,
+.brand-logo-tile:hover::after,
+.brand-logo-tile:focus-within::after {
+  opacity: 0.72;
+  transform: translateX(58%);
+}
+
+.brand-section {
+  position: relative;
+  overflow: hidden;
+  background: #08090a;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.brand-section::before {
+  content: "";
+  position: absolute;
+  left: 4vw;
+  right: 4vw;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(208, 168, 93, 0.42), transparent);
+}
+
+.brand-section .section-heading.compact {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.section-note {
+  max-width: 660px;
+  margin: 1.45rem 0 0;
+  color: rgba(244, 239, 230, 0.68);
+  font-size: 1rem;
+}
+
+.brand-strip {
+  width: min(1180px, 100%);
+  margin: 2.2rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.8vw, 1.15rem);
+  align-items: stretch;
+}
+
+.brand-logo-tile {
+  --logo-max-width: 12.5rem;
+  --logo-max-height: 4.8rem;
+  position: relative;
+  min-height: 9.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 2.2vw, 1.8rem);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(244, 239, 230, 0.075), rgba(244, 239, 230, 0.025)),
+    #101214;
+  box-shadow: 0 20px 58px rgba(0, 0, 0, 0.31);
+  transform: translateY(0);
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.brand-logo-tile:hover,
+.brand-logo-tile:focus-within {
+  border-color: rgba(208, 168, 93, 0.38);
+  background:
+    linear-gradient(180deg, rgba(208, 168, 93, 0.11), rgba(244, 239, 230, 0.032)),
+    #111315;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.4);
+  transform: translateY(-0.38rem);
+}
+
+.brand-logo-tile img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: min(100%, var(--logo-max-width));
+  max-height: var(--logo-max-height);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(255, 255, 255, 0.1));
+  animation: logoFloat 5.8s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0ms);
+}
+
+.brand-signature {
+  --logo-max-width: 15rem;
+  --logo-max-height: 5.2rem;
+}
+
+.brand-emblem {
+  --logo-max-width: 5.5rem;
+  --logo-max-height: 6.5rem;
+}
+
+.brand-wide {
+  --logo-max-width: 14.5rem;
+  --logo-max-height: 4.9rem;
 }
 
 .experience-section {
@@ -823,6 +1080,109 @@ h3 {
   outline: none;
 }
 
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.28rem);
+  }
+}
+
+@keyframes introLogo {
+  0% {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.92);
+  }
+
+  24% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+
+  42%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introFrame {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  28% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.42;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes introLine {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0.18);
+  }
+
+  26% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scaleX(1);
+  }
+
+  100% {
+    opacity: 0.34;
+    transform: translate(-50%, -50%) scaleX(0.82);
+  }
+}
+
+@keyframes filmGrain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  20% {
+    transform: translate3d(-1.6%, 1.1%, 0);
+  }
+
+  40% {
+    transform: translate3d(1.2%, -1.4%, 0);
+  }
+
+  60% {
+    transform: translate3d(-0.8%, -0.9%, 0);
+  }
+
+  80% {
+    transform: translate3d(1.4%, 0.8%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes galleryCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem) scale(0.985);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
 @media (min-width: 1020px) {
   .hero h1 {
     font-size: 8.4rem;
@@ -873,6 +1233,10 @@ h3 {
 
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .brand-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -940,6 +1304,15 @@ h3 {
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
+  }
+
+  .brand-strip {
+    grid-template-columns: 1fr;
+    margin-top: 1.7rem;
+  }
+
+  .brand-logo-tile {
+    min-height: 8rem;
   }
 
   .about-copy p {
@@ -1021,6 +1394,17 @@ h3 {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  body::after {
+    animation: none;
+    opacity: 0.1;
+  }
+
+  .brand-logo-tile img {
+    animation: none;
   }
 }

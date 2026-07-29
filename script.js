@@ -1,3 +1,22 @@
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const siteIntro = document.getElementById("siteIntro");
+
+if (siteIntro) {
+  const introHold = reducedMotionPreference.matches ? 420 : 3100;
+  const introFade = reducedMotionPreference.matches ? 180 : 700;
+
+  window.setTimeout(() => {
+    siteIntro.classList.add("is-dismissing");
+
+    window.setTimeout(() => {
+      document.body.classList.remove("intro-active");
+      siteIntro.classList.add("is-hidden");
+    }, introFade);
+  }, introHold);
+} else {
+  document.body.classList.remove("intro-active");
+}
+
 const photoItems = [
   {
     title: "Baptism Embrace",
@@ -461,29 +480,64 @@ let activeGalleryName = "creative";
 let activeFilter = "faith";
 let activeItems = [];
 let activeIndex = 0;
+let galleryRenderTimer = 0;
+let galleryRevealTimer = 0;
 
 function assetPath(fileName) {
   return `assets/${fileName}`;
 }
 
-function renderGallery(galleryName, filter = "faith") {
-  const gallery = galleries[galleryName];
-  const filteredItems = gallery.items.filter((item) => item.category === filter);
-  activeGalleryName = galleryName;
-  activeFilter = filter;
-  activeItems = filteredItems;
-  activeIndex = 0;
-
-  gallery.container.innerHTML = filteredItems.map((item, index) => {
+function buildGalleryMarkup(items, galleryName) {
+  return items.map((item, index) => {
     const classes = ["work-card", item.kind === "design" ? "is-design" : ""].filter(Boolean).join(" ");
+    const revealIndex = Math.min(index, 8);
     return `
-      <article class="${classes}">
+      <article class="${classes}" style="--card-index: ${revealIndex}">
         <button type="button" data-image="${assetPath(item.src)}" data-index="${index}" data-gallery="${galleryName}" data-title="${item.title}" data-label="${item.label}" data-alt="${item.alt}">
           <img src="${assetPath(item.src)}" alt="${item.alt}" loading="lazy">
         </button>
       </article>
     `;
   }).join("");
+}
+
+function paintGallery(gallery, items, galleryName) {
+  gallery.container.innerHTML = buildGalleryMarkup(items, galleryName);
+}
+
+function renderGallery(galleryName, filter = "faith", options = {}) {
+  const gallery = galleries[galleryName];
+  const filteredItems = gallery.items.filter((item) => item.category === filter);
+  const shouldAnimate = options.animate && !reducedMotionPreference.matches;
+  activeGalleryName = galleryName;
+  activeFilter = filter;
+  activeItems = filteredItems;
+  activeIndex = 0;
+
+  window.clearTimeout(galleryRenderTimer);
+  window.clearTimeout(galleryRevealTimer);
+
+  if (!shouldAnimate) {
+    gallery.container.classList.remove("is-transitioning", "is-revealing");
+    gallery.container.removeAttribute("aria-busy");
+    paintGallery(gallery, filteredItems, galleryName);
+    return;
+  }
+
+  gallery.container.setAttribute("aria-busy", "true");
+  gallery.container.classList.remove("is-revealing");
+  gallery.container.classList.add("is-transitioning");
+
+  galleryRenderTimer = window.setTimeout(() => {
+    paintGallery(gallery, filteredItems, galleryName);
+    gallery.container.classList.remove("is-transitioning");
+    gallery.container.classList.add("is-revealing");
+
+    galleryRevealTimer = window.setTimeout(() => {
+      gallery.container.classList.remove("is-revealing");
+      gallery.container.removeAttribute("aria-busy");
+    }, 620);
+  }, 180);
 }
 
 function setActiveButton(button) {
@@ -560,8 +614,12 @@ function closeLightbox() {
 document.querySelectorAll(".filter-button").forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
+    if (filter === activeFilter && button.dataset.gallery === activeGalleryName) {
+      return;
+    }
+
     setActiveButton(button);
-    renderGallery(button.dataset.gallery, filter);
+    renderGallery(button.dataset.gallery, filter, { animate: true });
     button.setAttribute("aria-label", categoryNames[filter] || filter);
   });
 });
