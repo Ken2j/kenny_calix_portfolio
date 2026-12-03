@@ -117,10 +117,11 @@
           <div>
             <div class="section-kicker">Creative Work</div>
             <h2>My Creative Work Gallery</h2>
-            <nav class="work-navigation" aria-label="Work collections"><a href="#photoGallery">Photography &amp; Design</a><a href="#video-work">Video Work</a></nav>
+            <nav class="work-navigation" aria-label="Work collections"><a href="#photoGallery" aria-current="true">Photography &amp; Design</a><a href="#video-work">Video Work</a></nav>
           </div>
         </div>
 
+        <div id="photography-work">
         <div class="filter-bar" aria-label="Creative work categories">
           <button class="filter-button is-active" data-gallery="creative" data-filter="faith">Faith-Based</button>
           <button class="filter-button" data-gallery="creative" data-filter="nature">Nature &amp; Landscapes</button>
@@ -129,15 +130,15 @@
         </div>
 
         <div class="gallery-grid" id="photoGallery" aria-live="polite"></div>
-      </section>
+        </div>
 
-      <section class="section video-section dark-section" id="video-work" aria-labelledby="video-heading">
-        <div class="section-heading compact"><div><div class="section-kicker">Creative Work</div><h2 id="video-heading">Video Work</h2></div></div>
+      <div class="video-section" id="video-work" hidden aria-label="Video Work">
         <div class="video-grid">
           <iframe src="https://www.youtube-nocookie.com/embed/AWYrsyeWBeU" title="Video work: AWYrsyeWBeU" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           <iframe src="https://www.youtube-nocookie.com/embed/FiX0yg4Ah7o" title="Video work: FiX0yg4Ah7o" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           <iframe src="https://www.youtube-nocookie.com/embed/yRPUCr-XkHU" title="Video work: yRPUCr-XkHU" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
+      </div>
       </section>
 
       <section class="section brand-section" id="brands" aria-label="Places where Kenny Perez Calix photography has appeared">
@@ -196,7 +197,7 @@
 
           <article class="experience-item">
             <div class="logo-panel logo-square">
-              <img src="assets/logo-story-church.jpg" alt="The Story Church logo" />
+              <img class="story-church-logo" src="assets/logo-story-church.jpg" alt="The Story Church logo" />
             </div>
             <div class="experience-copy">
               <p class="timeline">2026 - Present</p>
@@ -224,20 +225,6 @@
             </div>
           </article>
 
-          <article class="experience-item">
-            <div class="logo-panel">
-              <img src="assets/logo-landscaping.webp" alt="Second Chance Landscaping logo" />
-            </div>
-            <div class="experience-copy">
-              <p class="timeline">2026 - Present</p>
-              <h3>Second Chance Landscaping</h3>
-              <p class="role">Business Partner &amp; Media Producer</p>
-              <p>
-                Extending the mission into local service work, brand visuals, photography, and community support through
-                a faith-centered landscaping business.
-              </p>
-            </div>
-          </article>
         </div>
       </section>
 

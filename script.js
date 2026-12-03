@@ -662,3 +662,23 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderGallery("creative", "faith");
+
+function selectWorkCollection() {
+  const showVideo = window.location.hash === "#video-work";
+  document.getElementById("photography-work").hidden = showVideo;
+  const videos = document.getElementById("video-work");
+  videos.hidden = !showVideo;
+  if (!showVideo) {
+    videos.querySelectorAll("iframe").forEach((frame) => {
+      if (frame.dataset.wasVisible === "true") frame.src = frame.src;
+      frame.dataset.wasVisible = "false";
+    });
+  } else {
+    videos.querySelectorAll("iframe").forEach((frame) => { frame.dataset.wasVisible = "true"; });
+  }
+  document.querySelectorAll(".work-navigation a").forEach((link) => {
+    link.setAttribute("aria-current", String((link.hash === "#video-work") === showVideo));
+  });
+}
+window.addEventListener("hashchange", selectWorkCollection);
+selectWorkCollection();
