@@ -714,7 +714,7 @@ h3 {
   width: min(1180px, 100%);
   margin: 2.2rem auto 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(0.8rem, 1.8vw, 1.15rem);
   align-items: stretch;
 }
@@ -780,6 +780,18 @@ h3 {
   --logo-max-width: 14.5rem;
   --logo-max-height: 4.9rem;
 }
+
+.brand-webtricity {
+  --logo-max-width: 8.4rem;
+  --logo-max-height: 7.1rem;
+}
+
+.work-navigation { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; font-size: 1rem; }
+.work-navigation a { color: var(--gold); text-underline-offset: 6px; }
+.video-section { border-bottom: 1px solid var(--line-dark); }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.video-grid iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 1px solid var(--line-dark); border-radius: 6px; background: #050506; }
+@media (max-width: 760px) { .video-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .experience-section {
   background: #0b0c0d;
