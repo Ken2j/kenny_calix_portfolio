@@ -21,7 +21,31 @@ impactVideo.addEventListener('error',()=>{impactFailed=true;impactVideo.hidden=t
 impactMotion.onclick=()=>{impactPaused=!impactVideo.paused;updateImpact();};
 reduced.addEventListener('change',updateImpact);document.addEventListener('visibilitychange',updateImpact);
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{impactVisible=entries[0].isIntersecting;updateImpact();},{threshold:0.01}).observe($('impact'));}else{impactVisible=true;updateImpact();}
-function renderVideos(target,list,vertical=false){const parent=$(target);list.forEach((item,i)=>{const article=el('article','video-card'),button=el('button','video-thumb');button.type='button';button.setAttribute('aria-label',`Open ${item.title}`);const id=youtubeId(item.youtube);function placeholder(){const p=el('div','thumb-placeholder');p.append(el('b','',String(i+1).padStart(2,'0')),el('span','',id?(vertical?'Watch short':'Watch film'):(vertical?'Short / Placeholder':'Film / Placeholder')));button.append(p);}if(item.poster||id){const img=el('img');img.src=item.poster||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;img.alt='';img.loading='lazy';button.append(img);img.addEventListener('error',()=>{img.remove();placeholder();});}else placeholder();button.append(el('span','thumb-play','▶'));button.onclick=()=>showVideo(item,vertical);article.append(button);const meta=el('div','video-meta');meta.append(el('strong','',item.title),el('p','',item.role));if(item.views)meta.append(el('p','views',item.views));article.append(meta);parent.append(article);});}
+// Prefer native portrait thumbnails for Shorts and full-resolution landscape thumbnails for films.
+// Some missing YouTube thumbnails return a tiny image instead of an HTTP error.
+function loadVideoThumb(button,item,id,vertical,placeholder){
+  const base=`https://i.ytimg.com/vi/${id}/`;
+  const portrait=['oar2.jpg','oar3.jpg','oardefault.jpg'];
+  const landscape=['maxresdefault.jpg','hq720.jpg','sddefault.jpg','hqdefault.jpg','mqdefault.jpg'];
+  const candidates=[...(item.poster?[{url:item.poster,custom:true}]:[]),...(id?(vertical?portrait:[]).map(name=>({url:base+name,portrait:true})).concat(landscape.map(name=>({url:base+name}))):[])];
+  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.className='thumb-loading';button.append(img);
+  let next=0;
+  function advance(){
+    if(next>=candidates.length){img.remove();placeholder();return;}
+    const candidate=candidates[next++];
+    img.onload=()=>{
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!candidate.custom&&(w<240||h<135||(candidate.portrait&&(w/h>.82||h<360)))){advance();return;}
+      img.classList.remove('thumb-loading');
+      if(vertical&&w/h>.82)img.classList.add('thumb-landscape-fallback');
+      if(!vertical&&w/h<1.5)img.classList.add('thumb-four-three');
+      img.onload=null;img.onerror=null;
+    };
+    img.onerror=advance;img.src=candidate.url;
+  }
+  advance();
+}
+function renderVideos(target,list,vertical=false){const parent=$(target);list.forEach((item,i)=>{const article=el('article','video-card'),button=el('button','video-thumb');button.type='button';button.setAttribute('aria-label',`Open ${item.title}`);const id=youtubeId(item.youtube);function placeholder(){const p=el('div','thumb-placeholder');p.append(el('b','',String(i+1).padStart(2,'0')),el('span','',id?(vertical?'Watch short':'Watch film'):(vertical?'Short / Placeholder':'Film / Placeholder')));button.prepend(p);}if(item.poster||id)loadVideoThumb(button,item,id,vertical,placeholder);else placeholder();button.append(el('span','thumb-play','▶'));button.onclick=()=>showVideo(item,vertical);article.append(button);const meta=el('div','video-meta');meta.append(el('strong','',item.title),el('p','',item.role));if(item.views)meta.append(el('p','views',item.views));article.append(meta);parent.append(article);});}
 renderVideos('longGrid',portfolio.long);renderVideos('shortGrid',portfolio.shorts,true);renderVideos('legacyGrid',portfolio.legacy);
 const tabs=[...document.querySelectorAll('[data-tab]')];function selectTab(name){tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;$(t.dataset.tab).hidden=!active;});}
 tabs.forEach((t,i)=>{t.onclick=()=>selectTab(t.dataset.tab);t.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();selectTab(tabs[j].dataset.tab);tabs[j].focus();});});
