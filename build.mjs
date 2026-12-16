@@ -12,6 +12,8 @@ await Promise.all([
   cp(join(root, "index.html"), join(dist, "index.html")),
   cp(join(root, "styles.css"), join(dist, "styles.css")),
   cp(join(root, "script.js"), join(dist, "script.js")),
+  cp(join(root, "content.js"), join(dist, "content.js")),
+  cp(join(root, "gallery-data.js"), join(dist, "gallery-data.js")),
   cp(join(root, "assets"), join(dist, "assets"), { recursive: true })
 ]);
 

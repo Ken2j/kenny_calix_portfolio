@@ -1,14 +1,25 @@
-# Kenny Perez Calix Portfolio
+# KPCCREATIVE.CO — Portfolio 2027 / 2.3
 
-Static creator portfolio for photography, graphic design, and faith-rooted visual storytelling.
+Redesigned static portfolio. No dependencies needed. Original gallery assets, photo/design metadata, brand marks, contact details, three original YouTube IDs and Cloudflare build setup retained.
 
-## Cloudflare Pages
+## Preview locally
+Run `npm run dev` from this folder, then open http://127.0.0.1:4173. Alternatively open index.html directly (YouTube embeds may require HTTP or HTTPS). Stop the server with Ctrl+C.
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: leave blank unless the files are inside a subfolder
-- Deploy command: leave blank for Pages
+## Fill in placeholders
+Primary content is centralized in `content.js`:
+- `showreel.youtube`: configured with https://youtu.be/JXviUEOtZB8; ensure embedding is enabled.
+- `impact.video` / `impact.poster`: the supplied montage is now the dimmed, muted looping background in Beyond the frame. The optimized MP4 and fallback still are included; motion pauses offscreen, can be paused manually, and respects reduced motion.
+- `showreel.poster`: optional still image; retains the original production photo as a static cover.
+- `long` and `shorts`: paste YouTube watch/shorts/share links, update titles, roles, descriptions and views; optional custom `poster` paths. YouTube thumbnails are used automatically when a link is supplied. The two selected films are now in the main gallery; the remaining older embed stays under Previous video work (`legacy`).
+- `resume`: supplied PDF is included and linked.
+- `roles`, `bio`, `toolkit`, `stats`: review provisional wording, figures, dates, tools and responsibilities. Set role `image` paths to actual photos if desired.
+- `grades`: two real before/after pairs and their published Unsplash URLs. The CR3 original uses its embedded full-resolution camera JPEG preview, not a sensor-RAW development. Originals were registered to the published crops for a stable slider.
+- Replace the two process images/captions in `index.html` when actual workflow material is ready.
+- Review title, education, contact details, copyright and availability before publishing.
 
-The build copies the site files into `dist`, which is the folder Cloudflare should publish.
+Photo and design entries are in `gallery-data.js`; initial featured photo selection is in `script.js`. Complete photo categories remain available. All nine new selections and the résumé are linked. Video titles are neutral numbered labels pending verified titles; view counts are not invented. The 2026 showreel title reflects its production year; the portfolio is branded 2027. Review résumé/website title and education discrepancies before publishing.
 
-If your Cloudflare project is using Workers with a deploy command such as `npx wrangler deploy`, the included `wrangler.jsonc` points Wrangler to the same `dist` folder so it does not try to upload `node_modules` or the whole repository.
+## Cloudflare deployment
+Existing configuration retained: build command `npm run build`, output directory `dist`, project root blank unless nested. No separate deploy command for Cloudflare Pages. Existing Workers configuration points to `dist`.
+
+Do not deploy over the live website until you have reviewed the draft and supplied final media/copy. Test real embeds on HTTPS after adding links; autoplay, quality and ads depend on YouTube/browser policies.
