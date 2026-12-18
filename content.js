@@ -1,6 +1,6 @@
 /* EDIT THIS FILE to update media, metrics and copy. Empty URLs are intentional placeholders. */
 const portfolio = {
-  showreel: {title:'Through My Lens — 2026 Creative Showreel', youtube:'https://youtu.be/JXviUEOtZB8', poster:'assets/hero-img-5933.webp'},
+  showreel: {title:'Through My Lens — 2027 Creative Showreel', youtube:'https://youtu.be/JXviUEOtZB8', poster:'assets/hero-img-5933.webp'},
   impact: {video:'assets/impact-loop.mp4', poster:'assets/impact-poster.webp'},
   resume: 'assets/Kenny_Perez_Calix_Resume.pdf',
   stats: [{value:15,suffix:'M',prefix:'~',label:'YouTube views'},{value:30,suffix:'K',prefix:'~',label:'YouTube subscribers'},{value:56,suffix:'K+',prefix:'',label:'TikTok followers'},{value:2,suffix:'M+',prefix:'',label:'TikTok likes'}],

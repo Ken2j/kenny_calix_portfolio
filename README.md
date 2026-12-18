@@ -1,4 +1,4 @@
-# KPCCREATIVE.CO — Portfolio 2027 / 2.4
+# KPCCREATIVE.CO — Portfolio 2027 / 2.5
 
 Redesigned static portfolio. No dependencies needed. Original gallery assets, photo/design metadata, brand marks, contact details, three original YouTube IDs and Cloudflare build setup retained.
 
@@ -17,7 +17,13 @@ Primary content is centralized in `content.js`:
 - Replace the two process images/captions in `index.html` when actual workflow material is ready.
 - Review title, education, contact details, copyright and availability before publishing.
 
-Photo and design entries are in `gallery-data.js`; initial featured photo selection is in `script.js`. Complete photo categories remain available. All nine new selections and the résumé are linked. Video titles are neutral numbered labels pending verified titles; view counts are not invented. The 2026 showreel title reflects its production year; the portfolio is branded 2027. Review résumé/website title and education discrepancies before publishing.
+Photo and design entries are in `gallery-data.js`; initial featured photo selection is in `script.js`. Complete photo categories remain available. All nine new selections and the résumé are linked. Video titles are neutral numbered labels pending verified titles; view counts are not invented. The showreel and portfolio are both presented as the 2027 edition; the underlying YouTube video is unchanged. Review résumé/website title and education discrepancies before publishing.
+
+## 2.5 experience refinements
+- Consistent CSS-drawn navigation icons and separated mobile disciplines.
+- Active section highlighting and a subtle reading-progress indicator.
+- Sticky portfolio tabs, a more compact desktop Shorts grid, and media viewer navigation between projects.
+- Scroll and hover motion respects reduced-motion preferences. Existing high-quality poster fallbacks remain in place.
 
 ## Cloudflare deployment
 Existing configuration retained: build command `npm run build`, output directory `dist`, project root blank unless nested. No separate deploy command for Cloudflare Pages. Existing Workers configuration points to `dist`.
