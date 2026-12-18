@@ -78,8 +78,6 @@ const portfolio = {
     "description": "Selected short-form work for JC LIVES."
   }
 ],
-  // The previous embeds from the original website are retained here, separate from the new curation.
-  legacy: ['yRPUCr-XkHU'].map((youtube,i)=>({title:`Previous video ${i+1}`,youtube,poster:'',role:'Previous portfolio selection',description:''})),
   roles: [
     {org:'JC LIVES',role:'Digital Media Producer',category:'Digital media production',date:'Aug 2025 – Present',logo:'assets/logo-jc-lives-transparent.png',image:'',description:'Producing short-form and long-form faith-rooted digital media, testimonies and community stories through videography, editing and post-production.',skills:['Videography','Video editing','Color grading','Sound design','Digital content'],result:'Contributed to the channel’s growth to nearly 30,000 YouTube subscribers and 15 million views, alongside over 56,000 TikTok followers and 2 million likes.'},
     {org:'The Story Church',role:'Production Quality Control',category:'Live & technical production',date:'Aug 2026 – Present',logo:'assets/logo-story-church-transparent.png',image:'',description:'Supporting consistent live broadcast execution and production quality through presentation systems, video switching and technical workflows.',skills:['vMix','ATEM','Live broadcasting','Presentation systems','Quality control'],result:'Hands-on experience in a time-sensitive live production environment.'},

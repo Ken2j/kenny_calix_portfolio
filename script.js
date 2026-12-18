@@ -58,7 +58,7 @@ function loadVideoThumb(button,item,id,vertical,placeholder){
   advance();
 }
 function renderVideos(target,list,vertical=false){const parent=$(target);list.forEach((item,i)=>{const article=el('article','video-card'),button=el('button','video-thumb');button.type='button';button.setAttribute('aria-label',`Open ${item.title}`);const id=youtubeId(item.youtube);function placeholder(){const p=el('div','thumb-placeholder');p.append(el('b','',String(i+1).padStart(2,'0')),el('span','',id?(vertical?'Watch short':'Watch film'):(vertical?'Short / Placeholder':'Film / Placeholder')));button.prepend(p);}if(item.poster||id)loadVideoThumb(button,item,id,vertical,placeholder);else placeholder();const play=el('span','thumb-play');play.setAttribute('aria-hidden','true');play.append(el('span','ui-icon icon-play'));button.append(play);button.onclick=()=>showVideo(item,vertical,list,i);article.append(button);const meta=el('div','video-meta');meta.append(el('strong','',item.title),el('p','',item.role));if(item.views)meta.append(el('p','views',item.views));article.append(meta);parent.append(article);});}
-renderVideos('longGrid',portfolio.long);renderVideos('shortGrid',portfolio.shorts,true);renderVideos('legacyGrid',portfolio.legacy);
+renderVideos('longGrid',portfolio.long);renderVideos('shortGrid',portfolio.shorts,true);
 const tabs=[...document.querySelectorAll('[data-tab]')];function selectTab(name){
  const previous=tabs.find(t=>t.getAttribute('aria-selected')==='true');
  if(previous?.dataset.tab===name)return;

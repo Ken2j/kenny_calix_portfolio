@@ -1,6 +1,6 @@
-# KPCCREATIVE.CO — Portfolio 2027 / 2.5
+# KPCCREATIVE.CO — Portfolio 2027 / 2.5.1
 
-Redesigned static portfolio. No dependencies needed. Original gallery assets, photo/design metadata, brand marks, contact details, three original YouTube IDs and Cloudflare build setup retained.
+Redesigned static portfolio. No dependencies needed. Original gallery assets, photo/design metadata, brand marks, contact details, selected YouTube videos and Cloudflare build setup retained.
 
 ## Preview locally
 Run `npm run dev` from this folder, then open http://127.0.0.1:4173. Alternatively open index.html directly (YouTube embeds may require HTTP or HTTPS). Stop the server with Ctrl+C.
@@ -10,7 +10,7 @@ Primary content is centralized in `content.js`:
 - `showreel.youtube`: configured with https://youtu.be/JXviUEOtZB8; ensure embedding is enabled.
 - `impact.video` / `impact.poster`: the supplied montage is now the dimmed, muted looping background in Beyond the frame. The optimized MP4 and fallback still are included; motion pauses offscreen, can be paused manually, and respects reduced motion.
 - `showreel.poster`: optional still image; retains the original production photo as a static cover.
-- `long` and `shorts`: paste YouTube watch/shorts/share links, update titles, roles, descriptions and views; optional custom `poster` paths. YouTube thumbnails are used automatically when a link is supplied. Shorts prefer native portrait images (oar2/oar3/oardefault), and full-length videos prefer maxresdefault/hq720. Lower-resolution fallbacks are used if necessary; missing tiny placeholder images are rejected. For guaranteed sharpness, set a local `poster` for any video (1080×1920 Shorts / 1920×1080 films). The two selected films are now in the main gallery; the remaining older embed stays under Previous video work (`legacy`).
+- `long` and `shorts`: paste YouTube watch/shorts/share links, update titles, roles, descriptions and views; optional custom `poster` paths. YouTube thumbnails are used automatically when a link is supplied. Shorts prefer native portrait images (oar2/oar3/oardefault), and full-length videos prefer maxresdefault/hq720. Lower-resolution fallbacks are used if necessary; missing tiny placeholder images are rejected. For guaranteed sharpness, set a local `poster` for any video (1080×1920 Shorts / 1920×1080 films). The two selected films and seven selected shorts are in the main gallery.
 - `resume`: supplied PDF is included and linked.
 - `roles`, `bio`, `toolkit`, `stats`: review provisional wording, figures, dates, tools and responsibilities. Set role `image` paths to actual photos if desired.
 - `grades`: two real before/after pairs and their published Unsplash URLs. The CR3 original uses its embedded full-resolution camera JPEG preview, not a sensor-RAW development. Originals were registered to the published crops for a stable slider.
